@@ -104,8 +104,8 @@ export async function selectAndReadCsvFile(
 
   let openedFile: fileIo.File | null = null;
   try {
-    openedFile = fileIo.openSync(selectedUri, fileIo.OpenMode.READ_ONLY);
-    const fileStat: fileIo.Stat = fileIo.statSync(openedFile.fd);
+    openedFile = await fileIo.open(selectedUri, fileIo.OpenMode.READ_ONLY);
+    const fileStat: fileIo.Stat = await fileIo.stat(openedFile.fd);
     if (fileStat.size > MAX_CSV_FILE_SIZE) {
       const result: CsvFileImportResult = {
         success: false,
@@ -128,7 +128,7 @@ export async function selectAndReadCsvFile(
     }
 
     const contentBuffer: ArrayBuffer = new ArrayBuffer(fileStat.size);
-    const readLength: number = fileIo.readSync(openedFile.fd, contentBuffer);
+    const readLength: number = await fileIo.read(openedFile.fd, contentBuffer);
     if (readLength <= 0) {
       const result: CsvFileImportResult = {
         success: false,
@@ -194,7 +194,7 @@ export async function selectAndReadCsvFile(
   } finally {
     if (openedFile !== null) {
       try {
-        fileIo.closeSync(openedFile);
+        await fileIo.close(openedFile);
       } catch {
       }
     }

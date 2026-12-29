@@ -981,6 +981,7 @@ struct Index {
       }
     }
     .width('100%')
+    .enabled(!this.csvFileImportLoading)
     .margin({ top: 12 })
     .padding(16)
     .alignItems(HorizontalAlign.Start)
